@@ -2,7 +2,7 @@
 
 **Motor:** Supabase (PostgreSQL), decidido por el equipo (D6). Esto reemplaza ADR-001 (FastAPI + SQLite) para la base de datos; el impacto está en §6.
 **Archivos:** [supabase/01-esquema.sql](supabase/01-esquema.sql) (tablas, reglas, vistas y permisos) y [supabase/02-carga.sql](supabase/02-carga.sql) (carga de los 9 CSV). La propuesta de limpieza está en [limpieza-datos.md](limpieza-datos.md) el modelo en estrella para Power BI, en [modelo-estrella.md](modelo-estrella.md) ([supabase/03-estrella.sql](supabase/03-estrella.sql)), y la base de datos de empleados, en [empleados.md](empleados.md) ([supabase/04-empleados.sql](supabase/04-empleados.sql)).
-**En Supabase:** los cuatro scripts están aplicados en el proyecto `uenfuqwsaerxmpycufbx` (versión de esquema 2).
+**En Supabase:** los scripts 01 a 05 están aplicados en el proyecto `uenfuqwsaerxmpycufbx` (versión de esquema 3). Los ataques a la base, su arreglo (`05-endurecimiento.sql`) y la evidencia de Supabase (33 de 33 resistidos) están en [seguridad/ataques-base-de-datos.md](seguridad/ataques-base-de-datos.md).
 **Probado:** los dos scripts se ejecutaron sobre PostgreSQL (PGlite 0.2.17) con los 9 CSV: la carga cuadra, las reglas rechazan lo que deben y el rol de la API solo hace lo permitido (§3.6). No se ha probado todavía dentro de un proyecto Supabase.
 
 Todas las cifras se calcularon sobre los CSV con scripts; nada se tomó de memoria.
@@ -643,7 +643,7 @@ Se necesita una cuenta de Supabase y las herramientas de cliente de PostgreSQL (
    psql "<cadena-de-conexión>" -f docs/supabase/02-carga.sql
    ```
    El script carga todo en una sola transacción, comprueba el número de filas de cada tabla y el saldo de 127 unidades, y si algo no cuadra no deja nada.
-5. **Crear la estrella para Power BI.** Pegar y ejecutar [03-estrella.sql](supabase/03-estrella.sql) en el SQL Editor (ver [modelo-estrella.md](modelo-estrella.md)). Después, [04-empleados.sql](supabase/04-empleados.sql) para la base de datos de empleados (ver [empleados.md](empleados.md)).
+5. **Crear la estrella para Power BI.** Pegar y ejecutar [03-estrella.sql](supabase/03-estrella.sql) en el SQL Editor (ver [modelo-estrella.md](modelo-estrella.md)). Después, [04-empleados.sql](supabase/04-empleados.sql) para la base de datos de empleados (ver [empleados.md](empleados.md)) y [05-endurecimiento.sql](supabase/05-endurecimiento.sql), que cierra los ataques de [seguridad/ataques-base-de-datos.md](seguridad/ataques-base-de-datos.md). Para comprobarlo, correr [pruebas/ataques.sql](supabase/pruebas/ataques.sql): no cambia nada y muestra si cada ataque se detuvo.
 6. **Verificar** en el SQL Editor:
    ```sql
    SELECT * FROM carsystem.v_kpi_tiempos;          -- histórico: 4,0 h y 4,83 h
