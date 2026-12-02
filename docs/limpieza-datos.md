@@ -1,7 +1,7 @@
 # Propuesta de limpieza de datos: expediente Carsystem jul–sep 2026
 
 **Estado:** aplicada en [01-esquema.sql](supabase/01-esquema.sql) y [02-carga.sql](supabase/02-carga.sql), y probada sobre PostgreSQL con los 9 CSV (todavía no en un proyecto Supabase). Complementa [modelo-datos.md](modelo-datos.md); los códigos C1…C14 y N1…N8 son sus hallazgos.
-**Alcance:** los 9 CSV de `Carsystem_9_Bases_Datos/`. Todas las cifras salen de revisar los archivos con scripts y de la carga de prueba.
+**Alcance:** los 9 CSV de [`datos/`](../datos/). Todas las cifras salen de revisar los archivos con scripts y de la carga de prueba.
 
 ---
 

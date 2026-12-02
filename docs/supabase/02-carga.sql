@@ -25,15 +25,15 @@ CREATE TABLE carga.ventas (venta_id TEXT, cotizacion_id TEXT, fecha TEXT, client
 CREATE TABLE carga.pqr (pqr_id TEXT, fecha TEXT, cliente_id TEXT, venta_id TEXT, cotizacion_id TEXT, sku TEXT, tipo TEXT, canal TEXT, descripcion TEXT, estado TEXT, dias_resolucion TEXT, responsable TEXT);
 CREATE TABLE carga.interacciones (interaccion_id TEXT, fecha TEXT, hora_entrada TEXT, canal TEXT, cliente_id TEXT, origen_contacto TEXT, campana_id TEXT, asesor_id TEXT, motivo TEXT, cotizacion_id TEXT, sku_consultado TEXT, minutos_primera_respuesta TEXT, minutos_envio_precio TEXT, resultado TEXT);
 
-\copy carga.productos     FROM 'Carsystem_9_Bases_Datos/productos.csv'     WITH (FORMAT csv, HEADER true)
-\copy carga.inventario    FROM 'Carsystem_9_Bases_Datos/inventario.csv'    WITH (FORMAT csv, HEADER true)
-\copy carga.clientes      FROM 'Carsystem_9_Bases_Datos/clientes.csv'      WITH (FORMAT csv, HEADER true)
-\copy carga.campanas      FROM 'Carsystem_9_Bases_Datos/campanas.csv'      WITH (FORMAT csv, HEADER true)
-\copy carga.publicaciones FROM 'Carsystem_9_Bases_Datos/publicaciones.csv' WITH (FORMAT csv, HEADER true)
-\copy carga.cotizaciones  FROM 'Carsystem_9_Bases_Datos/cotizaciones.csv'  WITH (FORMAT csv, HEADER true)
-\copy carga.ventas        FROM 'Carsystem_9_Bases_Datos/ventas.csv'        WITH (FORMAT csv, HEADER true)
-\copy carga.pqr           FROM 'Carsystem_9_Bases_Datos/pqr.csv'           WITH (FORMAT csv, HEADER true)
-\copy carga.interacciones FROM 'Carsystem_9_Bases_Datos/interacciones.csv' WITH (FORMAT csv, HEADER true)
+\copy carga.productos     FROM 'datos/productos.csv'     WITH (FORMAT csv, HEADER true)
+\copy carga.inventario    FROM 'datos/inventario.csv'    WITH (FORMAT csv, HEADER true)
+\copy carga.clientes      FROM 'datos/clientes.csv'      WITH (FORMAT csv, HEADER true)
+\copy carga.campanas      FROM 'datos/campanas.csv'      WITH (FORMAT csv, HEADER true)
+\copy carga.publicaciones FROM 'datos/publicaciones.csv' WITH (FORMAT csv, HEADER true)
+\copy carga.cotizaciones  FROM 'datos/cotizaciones.csv'  WITH (FORMAT csv, HEADER true)
+\copy carga.ventas        FROM 'datos/ventas.csv'        WITH (FORMAT csv, HEADER true)
+\copy carga.pqr           FROM 'datos/pqr.csv'           WITH (FORMAT csv, HEADER true)
+\copy carga.interacciones FROM 'datos/interacciones.csv' WITH (FORMAT csv, HEADER true)
 
 -- =========================================================================
 -- 2. Transformación al esquema carsystem
