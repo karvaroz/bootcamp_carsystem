@@ -28,7 +28,7 @@ El análisis completo está en la [propuesta detallada](trabajo/propuesta-detall
 - **Agente de WhatsApp:** consulta la cotización, propone alternativas y pasa la compra confirmada a un vendedor.
 - **Gerencia:** precios, usuarios, segmentos de clientes (RFM), auditoría e indicadores para Power BI.
 
-**Qué decide la IA y qué no.** Gemini clasifica la urgencia y redacta el borrador de la bandeja; el asesor lo revisa antes de enviarlo. El precio siempre lo calcula la API, y un borrador que contenga cifras de dinero se descarta. A Gemini no se le envían el nombre, el correo ni el teléfono del cliente. Si Gemini falla, la bandeja sigue funcionando sin borrador.
+**Qué decide la IA y qué no.** Gemini clasifica la urgencia y redacta el borrador de la bandeja; el asesor lo revisa antes de enviarlo. El precio siempre lo calcula la API, y un borrador que contenga cifras de dinero se descarta. A Gemini no se le envían los campos de nombre, correo ni teléfono. Los correos y teléfonos que el cliente escriba en el mensaje se ocultan; un nombre escrito ahí sí llega. Si Gemini falla, la bandeja sigue funcionando sin borrador.
 
 ## Tecnología
 
