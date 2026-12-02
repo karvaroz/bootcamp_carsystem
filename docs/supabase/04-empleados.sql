@@ -1,5 +1,5 @@
 -- Base de datos de empleados sobre el esquema carsystem. Ver docs/empleados.md.
--- Se ejecuta después de 01, 02 y 03. Fuentes: md/carsystem/01-nuestra-empresa.md (áreas, perfiles,
+-- Se ejecuta después de 01, 02 y 03. Fuentes: fuentes/expediente-carsystem/01-nuestra-empresa.md (áreas, perfiles,
 -- testimonios), 03-operacion-comercial.md (responsables por etapa), 08-tecnologia-e-infraestructura.md
 -- (herramientas TEC-01, equipos, matriz de accesos) y 10-indice-de-evidencias.md.
 -- Sin datos de contacto: el expediente no trae teléfonos ni correos de empleados.

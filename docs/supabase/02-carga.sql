@@ -41,7 +41,7 @@ CREATE TABLE carga.interacciones (interaccion_id TEXT, fecha TEXT, hora_entrada 
 
 SET LOCAL search_path TO carsystem;
 
--- Empleados: no hay CSV; salen de md/carsystem/01-nuestra-empresa.md.
+-- Empleados: no hay CSV; salen de fuentes/expediente-carsystem/01-nuestra-empresa.md.
 INSERT INTO empleados (empleado_id, nombre, cargo, area, desde, reporta_a) VALUES
   ('E01', 'Hernán Castaño',     'Gerente general y fundador',             'Gerencia',       2009, NULL),
   ('E02', 'Patricia Londoño',   'Coordinadora comercial',                 'Comercial',      2015, 'E01'),

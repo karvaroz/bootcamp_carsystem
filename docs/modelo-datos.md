@@ -25,7 +25,7 @@ Todas las cifras se calcularon sobre los CSV con scripts; nada se tomó de memor
 
 **Formato:** UTF-8 **con BOM**, separador coma, fin de línea LF, sin salto final, decimales con punto, fechas `AAAA-MM-DD`, horas `HH:MM` (hora de Medellín). Los vacíos vienen como cadena vacía.
 
-**Tabla que falta:** `asesor_id` (INT-01) y `responsable` (SAC-01) usan códigos `E02…E08` que no tienen CSV. Los nueve colaboradores (`E01…E09`) están en [01-nuestra-empresa.md](../md/carsystem/01-nuestra-empresa.md); la carga los crea en la tabla `empleados`.
+**Tabla que falta:** `asesor_id` (INT-01) y `responsable` (SAC-01) usan códigos `E02…E08` que no tienen CSV. Los nueve colaboradores (`E01…E09`) están en [01-nuestra-empresa.md](../fuentes/expediente-carsystem/01-nuestra-empresa.md); la carga los crea en la tabla `empleados`.
 
 ---
 
@@ -86,7 +86,7 @@ Todas las cifras se calcularon sobre los CSV con scripts; nada se tomó de memor
 - **Las dos medidas de tiempo (D2):** primera respuesta y envío del precio, con los nombres de T-01 (`first_message_at`, `first_reply_at`, `price_sent_at`), en el histórico y en el MVP.
 - **Cada dato se guarda una vez;** lo derivado se calcula con vistas.
 - **Fechas y horas en UTC** (`TIMESTAMPTZ`); las horas del expediente se leen como hora de Medellín (`America/Bogota`).
-- **Nombres de tablas de [T-01 data-model.md](../bootcamp2/T-01-diseno/data-model.md)** donde ya existían; las diferencias están en §3.5.
+- **Nombres de tablas de [T-01 data-model.md](../trabajo/bootcamp2/T-01-diseno/data-model.md)** donde ya existían; las diferencias están en §3.5.
 
 ### 3.2 Diagramas
 
@@ -572,7 +572,7 @@ Valores de las vistas después de la carga: `v_kpi_tiempos` histórico = 4,0 h a
 | `interacciones.resultado` | Se agregan `pqr_id` y `resultado_grupo` (8 grupos) | C9, B4 |
 | `publicaciones.pagada` «Sí»/«No» | Booleano | Tipo correcto |
 
-### 3.5 Diferencias con T-01 (`bootcamp2/T-01-diseno/data-model.md`)
+### 3.5 Diferencias con T-01 (`trabajo/bootcamp2/T-01-diseno/data-model.md`)
 
 | Tema | T-01 | Este modelo | Por qué |
 |---|---|---|---|

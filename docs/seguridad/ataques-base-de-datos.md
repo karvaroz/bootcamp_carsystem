@@ -5,7 +5,7 @@
 **Resultado:** contra la versión 2 del esquema **pasaron 7 ataques**. Con `05-endurecimiento.sql` (versión 3) los 31 se detienen y las 2 operaciones legítimas de control siguen funcionando.
 **Evidencia en Supabase (2026-12-01):** la batería se corrió en el proyecto `uenfuqwsaerxmpycufbx` antes y después de aplicar `05`: **26 de 33 antes y 33 de 33 después**, con el mismo resultado que en PostgreSQL local. Los datos quedaron idénticos (solicitudes, auditoría, usuarios y precios), y ningún ataque quedó «no probado»: Supabase permitió actuar como `anon`, `authenticated` y `carsystem_api`.
 
-Complementa el modelo de amenazas del diseño ([threat-model.md](../../bootcamp2/T-01-diseno/threat-model.md)), que cubre la aplicación (login, API, Gemini, navegador). Este documento cubre la capa que ese modelo no alcanzaba: la base de datos en Supabase.
+Complementa el modelo de amenazas del diseño ([threat-model.md](../../trabajo/bootcamp2/T-01-diseno/threat-model.md)), que cubre la aplicación (login, API, Gemini, navegador). Este documento cubre la capa que ese modelo no alcanzaba: la base de datos en Supabase.
 
 ---
 
