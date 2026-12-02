@@ -1,5 +1,5 @@
--- Esquema Carsystem para Supabase (PostgreSQL). Ver docs/modelo-datos.md.
--- Requisito previo: crear el rol carsystem_api (paso 2 de docs/modelo-datos.md §5).
+-- Esquema Carsystem para Supabase (PostgreSQL). Ver trabajo/docs/modelo-datos.md.
+-- Requisito previo: crear el rol carsystem_api (paso 2 de trabajo/docs/modelo-datos.md §5).
 -- Se ejecuta una vez, completo, en una base vacía.
 
 BEGIN;

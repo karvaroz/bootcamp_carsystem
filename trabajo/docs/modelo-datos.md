@@ -25,7 +25,7 @@ Todas las cifras se calcularon sobre los CSV con scripts; nada se tomó de memor
 
 **Formato:** UTF-8 **con BOM**, separador coma, fin de línea LF, sin salto final, decimales con punto, fechas `AAAA-MM-DD`, horas `HH:MM` (hora de Medellín). Los vacíos vienen como cadena vacía.
 
-**Tabla que falta:** `asesor_id` (INT-01) y `responsable` (SAC-01) usan códigos `E02…E08` que no tienen CSV. Los nueve colaboradores (`E01…E09`) están en [01-nuestra-empresa.md](../fuentes/expediente-carsystem/01-nuestra-empresa.md); la carga los crea en la tabla `empleados`.
+**Tabla que falta:** `asesor_id` (INT-01) y `responsable` (SAC-01) usan códigos `E02…E08` que no tienen CSV. Los nueve colaboradores (`E01…E09`) están en [01-nuestra-empresa.md](../../fuentes/expediente-carsystem/01-nuestra-empresa.md); la carga los crea en la tabla `empleados`.
 
 ---
 
@@ -86,7 +86,7 @@ Todas las cifras se calcularon sobre los CSV con scripts; nada se tomó de memor
 - **Las dos medidas de tiempo (D2):** primera respuesta y envío del precio, con los nombres de T-01 (`first_message_at`, `first_reply_at`, `price_sent_at`), en el histórico y en el MVP.
 - **Cada dato se guarda una vez;** lo derivado se calcula con vistas.
 - **Fechas y horas en UTC** (`TIMESTAMPTZ`); las horas del expediente se leen como hora de Medellín (`America/Bogota`).
-- **Nombres de tablas de [T-01 data-model.md](../trabajo/bootcamp2/T-01-diseno/data-model.md)** donde ya existían; las diferencias están en §3.5.
+- **Nombres de tablas de [T-01 data-model.md](../bootcamp2/T-01-diseno/data-model.md)** donde ya existían; las diferencias están en §3.5.
 
 ### 3.2 Diagramas
 
@@ -614,7 +614,7 @@ Probadas con los CSV cargados:
 | D1 | ¿Qué existencias carga el MVP? | Cargar ambos, conciliarlos y dar prioridad al físico, que es el real; el registrado es teórico | `conteos_inventario`, saldo inicial = físico, `v_conciliacion_inventario` |
 | D2 | ¿Contra qué se compara KPI-01? | Mostrar ambas | `v_kpi_tiempos` |
 | D3 | ¿Histórico y MVP en las mismas tablas? | No | Tablas `hist_*` aparte |
-| D6 | Motor de base | Supabase | Este documento y `docs/supabase/` |
+| D6 | Motor de base | Supabase | Este documento y `trabajo/docs/supabase/` |
 
 ### 4.2 Abiertas
 
@@ -640,7 +640,7 @@ Se necesita una cuenta de Supabase y las herramientas de cliente de PostgreSQL (
 3. **Crear el esquema.** Pegar y ejecutar [01-esquema.sql](supabase/01-esquema.sql) en el SQL Editor.
 4. **Cargar los CSV.** Desde la raíz del repositorio, con la cadena de conexión del proyecto (botón *Connect*; si la red no tiene IPv6, usar la del *Session pooler*):
    ```powershell
-   psql "<cadena-de-conexión>" -f docs/supabase/02-carga.sql
+   psql "<cadena-de-conexión>" -f trabajo/docs/supabase/02-carga.sql
    ```
    El script carga todo en una sola transacción, comprueba el número de filas de cada tabla y el saldo de 127 unidades, y si algo no cuadra no deja nada.
 5. **Crear la estrella para Power BI.** Pegar y ejecutar [03-estrella.sql](supabase/03-estrella.sql) en el SQL Editor (ver [modelo-estrella.md](modelo-estrella.md)). Después, [04-empleados.sql](supabase/04-empleados.sql) para la base de datos de empleados (ver [empleados.md](empleados.md)) y [05-endurecimiento.sql](supabase/05-endurecimiento.sql), que cierra los ataques de [seguridad/ataques-base-de-datos.md](seguridad/ataques-base-de-datos.md). Para comprobarlo, correr [pruebas/ataques.sql](supabase/pruebas/ataques.sql): no cambia nada y muestra si cada ataque se detuvo.

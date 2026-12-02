@@ -1,4 +1,4 @@
--- Endurecimiento de la base tras la batería de ataques. Ver docs/seguridad/ataques-base-de-datos.md.
+-- Endurecimiento de la base tras la batería de ataques. Ver trabajo/docs/seguridad/ataques-base-de-datos.md.
 -- Se ejecuta después de 01 a 04. Cierra los ataques que pasaron contra la versión 2:
 -- ATK-17 (auditoría falsa), ATK-19/20 (precio bajo costo), ATK-21/22 (tiempos inventados),
 -- ATK-24 (recordatorio sin autorización) y ATK-30 (textos sin límite).
