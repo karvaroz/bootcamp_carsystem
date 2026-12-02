@@ -263,7 +263,7 @@ Barra superior:
 
 Mientras carga: *Preparando el material interactivo…* (si falla: *No se pudo cargar el material en este navegador. Prueba con Chrome, Edge o Safari.*).
 
-El material es una aplicación independiente (`Carsystem · Centro de Inteligencia`, descripción: *Expediente empresarial interactivo de Carsystem para los Bootcamps Estud-IA*) incrustada en un iframe con `sandbox="allow-scripts allow-forms allow-downloads allow-modals"`. Su contenido completo está en la carpeta [carsystem/](carsystem/).
+El material es una aplicación independiente (`Carsystem · Centro de Inteligencia`, descripción: *Expediente empresarial interactivo de Carsystem para los Bootcamps Estud-IA*) incrustada en un iframe con `sandbox="allow-scripts allow-forms allow-downloads allow-modals"`. Su contenido completo está en la carpeta [expediente-carsystem/](../expediente-carsystem/).
 
 ## Pie de página
 

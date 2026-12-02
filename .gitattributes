@@ -1,0 +1,2 @@
+# Official CSVs are kept byte-for-byte (UTF-8 BOM, CRLF); no line-ending conversion
+datos/*.csv -text

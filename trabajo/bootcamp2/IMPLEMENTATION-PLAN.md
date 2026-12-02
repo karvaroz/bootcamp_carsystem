@@ -2,9 +2,9 @@
 
 **Estado:** BORRADOR para aprobación · **Fecha:** 2026-12-01 · **Etapa:** diseño y plan (GOV-AUTH-010, etapa 2) · **Aprobación:** ninguna todavía.
 **Fuentes:**
-- [REQUIREMENTS.md](REQUIREMENTS.md) (IDs de requisito) y las transcripciones `1.md`–`5.md`;
-- expediente en [`md/carsystem/`](../../md/carsystem/) y propuesta previa [`md/propuesta-detallada.md`](../../md/propuesta-detallada.md);
-- **los 9 CSV oficiales** (`bootcamp2/Carsystem_9_Bases_Datos/`, también en `.zip`) y el PDF `bootcamp2/Carsystem_Centro_de_Inteligencia.pdf` (portada del expediente). Ambos están en la copia local y **todavía no están versionados**.
+- [REQUIREMENTS.md](REQUIREMENTS.md) (IDs de requisito) y las transcripciones `1.md`–`5.md` en [`fuentes/bootcamp2-guia/`](../../fuentes/bootcamp2-guia/);
+- expediente en [`fuentes/expediente-carsystem/`](../../fuentes/expediente-carsystem/) y propuesta previa [`trabajo/propuesta-detallada.md`](../propuesta-detallada.md);
+- **los 9 CSV oficiales** en [`datos/`](../../datos/) y el PDF [`fuentes/expediente-carsystem/Carsystem_Centro_de_Inteligencia.pdf`](../../fuentes/expediente-carsystem/Carsystem_Centro_de_Inteligencia.pdf) (portada del expediente). Ambos están versionados en este repositorio.
 
 **Revisión 2026-12-01:** se volvió a revisar cada requisito contra los CSV y el PDF. Los cambios están marcados con 🔄 en las secciones B, C, E, G y en la matriz.
 
@@ -28,7 +28,7 @@ Convenciones: prioridad **P0** (camino crítico) a **P3**; esfuerzo **S/M/L** re
 | Hecho | Evidencia |
 |---|---|
 | Este repositorio contiene **solo documentación**; no hay código del MVP. El MVP va en otro repositorio, `carsystem-mesa-aNN` (R4-04). | `git ls-tree origin/main` |
-| 🔄 Los **9 CSV oficiales** existen: `campanas`, `clientes`, `cotizaciones`, `interacciones`, `inventario`, `pqr`, `productos`, `publicaciones`, `ventas`. Sus columnas son idénticas a los diccionarios de `md/carsystem/datos/`. | Lectura con `csv.DictReader` |
+| 🔄 Los **9 CSV oficiales** existen: `campanas`, `clientes`, `cotizaciones`, `interacciones`, `inventario`, `pqr`, `productos`, `publicaciones`, `ventas`. Sus columnas son idénticas a los diccionarios de `fuentes/expediente-carsystem/datos/`. | Lectura con `csv.DictReader` |
 | 🔄 Formato de los CSV: **UTF-8 con BOM**, fin de línea **CRLF**, sin salto de línea final. Junto a cada archivo hay un `:Zone.Identifier` (metadato de descarga de Windows) que no debe versionarse. | Bytes iniciales y finales de cada archivo |
 | Filas (contadas con el lector CSV): COT-01 96 · VTA-01 44 · CLI-01 12 · PRD-01 12 · INV-01 12 · INT-01 204 · MKT-01 5 · MKT-02 22 · SAC-01 10. `wc -l` da una fila menos porque falta el salto de línea final. | Script de perfil |
 | 🔄 Las cifras del PDF coinciden con los CSV: ventas $27.515.000 (44), ticket $625.341, cierre 45,8 % (44/96), mediana de 1.ª respuesta 4 h, 204 contactos (53 sin cliente), ventas por mes jul $6,5 M · ago $7,8 M · sep $13,2 M, talleres 59 % / particulares 41 %. | PDF p. 1–2 frente a los CSV |
@@ -53,7 +53,7 @@ Convenciones: prioridad **P0** (camino crítico) a **P3**; esfuerzo **S/M/L** re
 | RD-05 | R1-05, R1-09 | ¿Qué existencias se usan? Registrado 284 frente a físico 127 (INV-01). | Recomendado: `stock_fisico` como saldo inicial (es el conteo real). Decide gerencia (K-5). |
 | RD-06 🔄 | R1-09 | Corrección: las 52 perdidas **sí** tienen motivo en el CSV, pero se completó después, en la consolidación semanal (diccionario de COT-01), y 5 dicen "No registrado". | La lista cerrada sale de los datos: Precio, Compró a competidor, Respuesta tardía, Sin seguimiento, Sin disponibilidad. "No registrado" no se permite. La API exige el motivo en el momento del cierre. |
 | RD-07 | Rúbrica "seis etapas" | Las seis etapas no se enumeran. | Supuesto, a confirmar con docentes: catálogo → solicitud → respuesta automática → bandeja → cierre → tablero. |
-| RD-08 🔄 | R2-07 | **Resuelto:** los CSV existen (`bootcamp2/Carsystem_9_Bases_Datos/`). Vienen en UTF-8 con BOM y CRLF. | Copiarlos tal cual a `data/` y leerlos con `encoding="utf-8-sig"` (T-03). |
+| RD-08 🔄 | R2-07 | **Resuelto:** los CSV existen (`datos/`). Vienen en UTF-8 con BOM y CRLF. | Copiarlos tal cual a `data/` y leerlos con `encoding="utf-8-sig"` (T-03). |
 | RD-09 | KPI-05 | Sin meta para "recuperadas tras recordatorio". Tampoco hay datos para medirlo. | La mesa fija la meta; T-19 registra cada recordatorio y su resultado. |
 | RD-10 | R1-08, R5-06 | La IA no fija precios, pero redacta el borrador. | El borrador de Gemini **no lleva precio**; la API inserta el precio calculado (T-10). |
 | RD-11 🔄 | R1-06, R1-07 | La respuesta automática "envía el correo", pero ni la solicitud (nombre, tipo, canal, Ley 1581) ni `clientes.csv` tienen correo. | La solicitud pide **correo** como dato mínimo necesario (SEC-05) (T-07). |
@@ -184,7 +184,7 @@ Archivos compartidos, que se cambian en secuencia y nunca a la vez:
 
 | ID | Dependencia | Responsable | Alternativa o condición de espera |
 |---|---|---|---|
-| D-01 🔄 | CSV del expediente | Datos | **Resuelto:** están en `bootcamp2/Carsystem_9_Bases_Datos/`; solo falta copiarlos al repositorio del MVP (T-03) |
+| D-01 🔄 | CSV del expediente | Datos | **Resuelto:** están en `datos/`; solo falta copiarlos al repositorio del MVP (T-03) |
 | D-02 | Clave de la API de Gemini (AI Studio) | IA | Sin clave, la bandeja funciona sin borrador (degradación) |
 | D-03 | Cuenta de Make y URL del webhook | Negocio (Marketing) | Registrar el envío y reintentarlo; un solo escenario con router (2 escenarios activos en el plan gratuito) |
 | D-04 | Power BI Desktop en el portátil Windows | Datos | Ninguna: es obligatorio (5.md) |
