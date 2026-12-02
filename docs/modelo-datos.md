@@ -1,7 +1,8 @@
 # Modelo de datos Carsystem: análisis de las 9 bases y modelo para Supabase
 
 **Motor:** Supabase (PostgreSQL), decidido por el equipo (D6). Esto reemplaza ADR-001 (FastAPI + SQLite) para la base de datos; el impacto está en §6.
-**Archivos:** [supabase/01-esquema.sql](supabase/01-esquema.sql) (tablas, reglas, vistas y permisos) y [supabase/02-carga.sql](supabase/02-carga.sql) (carga de los 9 CSV). La propuesta de limpieza está en [limpieza-datos.md](limpieza-datos.md) y el modelo en estrella para Power BI, en [modelo-estrella.md](modelo-estrella.md) ([supabase/03-estrella.sql](supabase/03-estrella.sql)).
+**Archivos:** [supabase/01-esquema.sql](supabase/01-esquema.sql) (tablas, reglas, vistas y permisos) y [supabase/02-carga.sql](supabase/02-carga.sql) (carga de los 9 CSV). La propuesta de limpieza está en [limpieza-datos.md](limpieza-datos.md) el modelo en estrella para Power BI, en [modelo-estrella.md](modelo-estrella.md) ([supabase/03-estrella.sql](supabase/03-estrella.sql)), y la base de datos de empleados, en [empleados.md](empleados.md) ([supabase/04-empleados.sql](supabase/04-empleados.sql)).
+**En Supabase:** los cuatro scripts están aplicados en el proyecto `uenfuqwsaerxmpycufbx` (versión de esquema 2).
 **Probado:** los dos scripts se ejecutaron sobre PostgreSQL (PGlite 0.2.17) con los 9 CSV: la carga cuadra, las reglas rechazan lo que deben y el rol de la API solo hace lo permitido (§3.6). No se ha probado todavía dentro de un proyecto Supabase.
 
 Todas las cifras se calcularon sobre los CSV con scripts; nada se tomó de memoria.
@@ -89,7 +90,7 @@ Todas las cifras se calcularon sobre los CSV con scripts; nada se tomó de memor
 
 ### 3.2 Diagramas
 
-Generados desde el esquema después de la carga: 27 tablas, 247 columnas y 43 relaciones. Hay una versión interactiva, con búsqueda y la ficha de cada tabla, en https://claude.ai/artifact/PiqaQ627csu8vkbg5Vc6Uk (privada hasta que se comparta).
+Generados desde el esquema después de la carga: 35 tablas, 277 columnas y 52 relaciones. Hay una versión interactiva, con búsqueda y la ficha de cada tabla, en https://claude.ai/artifact/PiqaQ627csu8vkbg5Vc6Uk (privada hasta que se comparta).
 
 Cada diagrama muestra un dominio; las tablas de otros dominios aparecen solo con su nombre. En el extremo de la tabla referida, dos rayas indican que la llave foránea es obligatoria, y raya con círculo que es opcional (puede quedar vacía).
 
@@ -101,13 +102,68 @@ erDiagram
     empleados |o--o{ usuarios : "empleado_id"
     usuarios ||--o{ sesiones : "usuario_id"
     usuarios |o--o{ auditoria : "usuario_id"
+    empleados ||--o{ accesos : "empleado_id"
+    herramientas ||--o{ accesos : "herramienta_id"
+    areas ||--o{ empleados : "area"
+    empleados ||--o{ responsabilidades : "empleado_id"
+    empleados ||--o{ empleado_herramientas : "empleado_id"
+    herramientas ||--o{ empleado_herramientas : "herramienta_id"
+    etapas_proceso ||--o{ etapa_responsables : "etapa"
+    empleados ||--o{ etapa_responsables : "empleado_id"
+    empleados ||--o| testimonios : "empleado_id"
+    areas {
+        text area PK
+        text responsabilidad
+    }
     empleados {
         text empleado_id PK
         text nombre
         text cargo
-        text area
+        text area FK
         smallint desde "opcional"
         text reporta_a FK "opcional"
+        bool externo
+        smallint horas_semana "opcional"
+    }
+    responsabilidades {
+        text empleado_id PK,FK
+        smallint orden PK
+        text descripcion
+    }
+    testimonios {
+        text testimonio_id PK
+        text empleado_id UK,FK
+        date fecha
+        text tema
+        text[] evidencias_relacionadas
+    }
+    herramientas {
+        int herramienta_id PK
+        text nombre UK
+        text tipo
+        bool es_personal "opcional"
+        text riesgo "opcional"
+    }
+    empleado_herramientas {
+        text empleado_id PK,FK
+        int herramienta_id PK,FK
+        text detalle "opcional"
+    }
+    accesos {
+        text empleado_id FK,PK
+        int herramienta_id FK,PK
+        text nivel
+        bool compartido "calculada, opcional"
+    }
+    etapas_proceso {
+        smallint etapa PK
+        text nombre
+        bool participa_cliente
+    }
+    etapa_responsables {
+        smallint etapa PK,FK
+        text empleado_id PK,FK
+        bool via_grupo
     }
     usuarios {
         bigint usuario_id PK
@@ -466,6 +522,9 @@ erDiagram
 | Grupo | Tabla | Origen | Filas tras la carga |
 |---|---|---|---|
 | Personas y acceso | `empleados` | Expediente (01-nuestra-empresa) | 9 |
+| | `areas`, `responsabilidades`, `testimonios` | Expediente; ver [empleados.md](empleados.md) | 5, 32, 9 |
+| | `herramientas`, `empleado_herramientas`, `accesos` | Expediente (08-tecnología y perfiles) | 23, 28, 25 |
+| | `etapas_proceso`, `etapa_responsables` | Expediente (03-operación comercial) | 9, 32 |
 | | `usuarios`, `sesiones` | MVP | 0 |
 | | `auditoria` | Triggers (§3.6) | 36 (alta de productos, existencias y conteos) |
 | Catálogo e inventario | `proveedores` | `productos.csv` | 6 |
@@ -484,7 +543,7 @@ erDiagram
 | | `hist_pqr` | `pqr.csv` | 10 |
 | | `hist_interacciones` | `interacciones.csv` + `pqr_id` y `resultado_grupo` | 204 |
 | | `hist_publicaciones` | `publicaciones.csv` | 22 |
-| | `calidad_datos` | Reglas D-1…D-13 de [limpieza-datos.md](limpieza-datos.md) | 43 |
+| | `calidad_datos` | Reglas D-1…D-13 de [limpieza-datos.md](limpieza-datos.md) y D-14…D-16 de [empleados.md](empleados.md) | 46 (43 de la carga + 3 de empleados) |
 | Función | `en_horario_atencion(fecha_hora)` | Horario del expediente + `festivos` | — |
 | Vistas | `saldo_actual` | Suma de movimientos por referencia | — |
 | | `v_hist_interacciones` | Interacciones con `fuera_de_horario` | — |
@@ -584,7 +643,7 @@ Se necesita una cuenta de Supabase y las herramientas de cliente de PostgreSQL (
    psql "<cadena-de-conexión>" -f docs/supabase/02-carga.sql
    ```
    El script carga todo en una sola transacción, comprueba el número de filas de cada tabla y el saldo de 127 unidades, y si algo no cuadra no deja nada.
-5. **Crear la estrella para Power BI.** Pegar y ejecutar [03-estrella.sql](supabase/03-estrella.sql) en el SQL Editor (ver [modelo-estrella.md](modelo-estrella.md)).
+5. **Crear la estrella para Power BI.** Pegar y ejecutar [03-estrella.sql](supabase/03-estrella.sql) en el SQL Editor (ver [modelo-estrella.md](modelo-estrella.md)). Después, [04-empleados.sql](supabase/04-empleados.sql) para la base de datos de empleados (ver [empleados.md](empleados.md)).
 6. **Verificar** en el SQL Editor:
    ```sql
    SELECT * FROM carsystem.v_kpi_tiempos;          -- histórico: 4,0 h y 4,83 h
