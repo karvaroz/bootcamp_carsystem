@@ -23,7 +23,7 @@ El sitio es una página única (SPA) con dos partes:
 | [expediente-carsystem/08-tecnologia-e-infraestructura.md](expediente-carsystem/08-tecnologia-e-infraestructura.md) | Diagnóstico TEC-01…TEC-04, arquitectura, herramientas, equipos, conectividad, respaldos, accesos, integración, seguridad, incidentes INC-01…INC-05 |
 | [expediente-carsystem/09-mision-y-poster.md](expediente-carsystem/09-mision-y-poster.md) | Reto, disciplinas, reglas, agenda, secciones del póster, criterios de jurados, lista de verificación |
 | [expediente-carsystem/10-indice-de-evidencias.md](expediente-carsystem/10-indice-de-evidencias.md) | Índice de las 65 evidencias codificadas y sus relaciones |
-| [expediente-carsystem/datos/](expediente-carsystem/datos/) | Las 9 bases de datos completas en tablas Markdown (COT-01, VTA-01, CLI-01, PRD-01, INV-01, INT-01, MKT-01, MKT-02, SAC-01) y los 4 archivos originales |
+| [expediente-carsystem/datos/](expediente-carsystem/datos/) | Las 9 bases de datos completas en tablas Markdown (COT-01, VTA-01, CLI-01, PRD-01, INV-01, INT-01, MKT-01, MKT-02, SAC-01) y 2 de los 4 archivos originales: CAT-01 ([catálogo de repuestos](expediente-carsystem/datos/originales-CAT-01-catalogo_repuestos.md)) y CLI-01 ([clientes, 4 columnas](expediente-carsystem/datos/originales-CLI-01-clientes.md)). Los otros dos, COT-01 y VTA-01, son iguales a las bases actuales y no tienen archivo aparte (ver [06-inteligencia-comercial.md](expediente-carsystem/06-inteligencia-comercial.md#archivos-originales-del-expediente)) |
 
 ## Otras fuentes de esta carpeta
 
