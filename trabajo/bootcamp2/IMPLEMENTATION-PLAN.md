@@ -90,7 +90,7 @@ Cada rebanada recorre datos, API, interfaz, seguridad y pruebas, y se verifica a
 
 | ID | Tarea | Requisitos | Archivos | Aceptación | P | Esf. | Depende de |
 |---|---|---|---|---|---|---|---|
-| T-01 | **Juego de diseño:** modelo de dominio, esquema SQLite, contrato de la API (endpoints y roles), lista de pantallas, modelo de amenazas breve, ADR-01 (stack) y ADR-02 (dónde publicar). Requiere aprobación (GOV-AUTH-012). | R1-02, R1-03, R2-01, R2-05 | `docs/diseno.md`, `docs/adr/` | Aprobado por una persona con nombre; cada endpoint indica su rol | P0 | M | — |
+| T-01 | **Juego de diseño:** modelo de dominio, esquema SQLite, contrato de la API (endpoints y roles), lista de pantallas, modelo de amenazas breve, ADR-01 (stack) y ADR-02 (dónde publicar). Requiere aprobación (GOV-AUTH-012). | R1-02, R1-03, R2-01, R2-05 | `docs/diseno.md`, `docs/adr/` | Aprobado por una persona con nombre; cada endpoint indica su rol. 🔄 **EN REVISIÓN:** borrador `DESIGN-MVP-01` en [`bootcamp2/T-01-diseno/`](../T-01-diseno/README.md), con la solicitud de aprobación APR-MVP-01 en su README | P0 | M | — |
 | T-02 | Esqueleto del repositorio `carsystem-mesa-aNN`: README, `.gitignore` (`.env`, `*.db`, `.venv`), `.env.example` sin valores, `docs/`, `integrantes.txt` | R4-04, R4-05, R4-07, R2-04 | raíz, `docs/` | `git status` limpio; ningún secreto versionado | P0 | S | T-01 |
 | T-03 🔄 | Copiar los 9 CSV oficiales a `data/` sin modificarlos (sin los `:Zone.Identifier`; añadir `*Zone.Identifier` a `.gitignore`) y verificar el conteo de filas | R2-07, RD-08 | `data/*.csv` | Conteos iguales a los de la sección B | P0 | S | T-02 |
 | T-04 🔄 | Esquema y cargador: `productos`, `compatibilidades`, `existencias`/`movimientos_stock`, `clientes`, `usuarios`, `solicitudes` (con correo), `solicitud_items` (venta cruzada), `cierres`, `recordatorios`, `auditoria`, `campanas`, `conocimiento`, `cotizaciones_historicas`, `interacciones_historicas`. El cargador lee con `utf-8-sig`, carga solo en el primer arranque y es idempotente. Adaptado de la propuesta §4.5. | R2-05, R2-06, R2-07, R1-05, KPI-06 | `app/db/schema.sql`, `app/db/cargar.py` | 12 referencias, 96 cotizaciones y 204 interacciones cargadas; el primer campo no lleva el BOM (`sku`, no `﻿sku`); un segundo arranque no duplica filas; claves foráneas activas | P0 | M | T-03 |
@@ -241,10 +241,11 @@ Archivos compartidos, que se cambian en secuencia y nunca a la vez:
 | ID | Pregunta | Recomendación |
 |---|---|---|
 | K-1 | ¿Cuántos integrantes hay y de qué disciplinas? | Necesario para asignar los roles de F |
-| K-2 | ¿Se puede preparar algo antes del día (diseño, cuentas, código)? La guía dice "en seis horas" y "los docentes no entregan plantillas". | Confirmar con docentes; como mínimo, diseño y cuentas |
-| K-3 | Stack: ¿FastAPI o Express? (ADR-01) | **FastAPI**: el portátil ya tendrá Python (5.md) |
+| K-2 ✅ | ¿Se puede preparar algo antes del día? | **Decidido (2026-12-01):** antes del día solo se prepara (diseño T-01, reglas de negocio B-03, cuentas y claves). **No se escribe código del MVP**: se construye durante las 6 horas, siguiendo este plan. |
+| K-3 ✅ | Stack (ADR-01) | **Decidido:** FastAPI (Python) + SQLite |
 | K-4 | ¿Dónde se publica? (ADR-02) | **Local** como base, **OCI Always Free** si se quiere URL pública; Render no con SQLite |
-| K-5 | ¿Existencias iniciales con `stock_fisico` o `stock_registrado`? | `stock_fisico` |
+| K-5 ✅ | ¿Existencias iniciales? | **Decidido:** `stock_fisico` (127 unidades) |
+| K-7 ✅ | ¿Dónde vive el código? | **Decidido:** repositorio nuevo `carsystem-mesa-aNN` (R4-04), creado el día del bootcamp; falta el número de mesa (D-07) |
 | K-6 | ¿Hay sustentación? ¿El corte es la hora 5 o el 12/12? ¿Cuáles son las "seis etapas"? 🔄 ¿KPI-04 mide canal (ya está al 100 %) u origen/campaña (76,0 % / 28,1 %)? | Preguntar a docentes |
 
 ---
