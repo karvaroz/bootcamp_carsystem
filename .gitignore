@@ -1,0 +1,5 @@
+# Windows download metadata
+*Zone.Identifier
+
+# Archives duplicate the files already in datos/
+*.zip

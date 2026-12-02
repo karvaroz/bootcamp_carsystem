@@ -13,10 +13,10 @@ El expediente no trae un CSV de empleados. Todo sale del Markdown del expediente
 
 | Fuente | Qué aporta |
 |---|---|
-| [01-nuestra-empresa.md](../md/carsystem/01-nuestra-empresa.md) | Áreas y su responsabilidad, perfiles (cargo, área, año de ingreso, jefe, responsabilidades, herramientas que usa) y testimonios TES-01 a TES-09 |
-| [03-operacion-comercial.md](../md/carsystem/03-operacion-comercial.md) | Responsables de cada una de las 9 etapas del proceso comercial (OPE-01) y contactos atendidos por asesor |
-| [08-tecnologia-e-infraestructura.md](../md/carsystem/08-tecnologia-e-infraestructura.md) | Quién usa cada herramienta (TEC-01), equipos, matriz de accesos y prácticas de seguridad (TEC-03) |
-| [10-indice-de-evidencias.md](../md/carsystem/10-indice-de-evidencias.md) | Fecha de cada testimonio y las evidencias con las que se relaciona |
+| [01-nuestra-empresa.md](../fuentes/expediente-carsystem/01-nuestra-empresa.md) | Áreas y su responsabilidad, perfiles (cargo, área, año de ingreso, jefe, responsabilidades, herramientas que usa) y testimonios TES-01 a TES-09 |
+| [03-operacion-comercial.md](../fuentes/expediente-carsystem/03-operacion-comercial.md) | Responsables de cada una de las 9 etapas del proceso comercial (OPE-01) y contactos atendidos por asesor |
+| [08-tecnologia-e-infraestructura.md](../fuentes/expediente-carsystem/08-tecnologia-e-infraestructura.md) | Quién usa cada herramienta (TEC-01), equipos, matriz de accesos y prácticas de seguridad (TEC-03) |
+| [10-indice-de-evidencias.md](../fuentes/expediente-carsystem/10-indice-de-evidencias.md) | Fecha de cada testimonio y las evidencias con las que se relaciona |
 | `interacciones.csv` y `pqr.csv` | La actividad de cada persona en jul–sep 2026 |
 
 **No hay datos de contacto** de empleados (ni teléfono ni correo) y no se inventan.

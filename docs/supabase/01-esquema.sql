@@ -202,7 +202,7 @@ LANGUAGE sql STABLE SET search_path = carsystem, pg_temp AS $$
 $$;
 
 -- =========================================================================
--- Operación del MVP (nombres de bootcamp2/T-01-diseno/data-model.md)
+-- Operación del MVP (nombres de trabajo/bootcamp2/T-01-diseno/data-model.md)
 -- =========================================================================
 
 CREATE TABLE solicitudes (

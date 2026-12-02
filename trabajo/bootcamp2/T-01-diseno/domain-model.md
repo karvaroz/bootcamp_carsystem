@@ -1,7 +1,7 @@
 # Modelo de dominio — DESIGN-MVP-01
 
 **Estado:** PROPUESTO, pendiente de aprobación (GOV-AUTH-012) · **Fecha:** 2026-12-01 · **Tarea:** T-01
-**Requisitos:** todos los de [REQUIREMENTS.md](../WhatsApp%20Unknown%202026-12-01%20at%206.29.52%20PM/REQUIREMENTS.md) · **Plan:** [IMPLEMENTATION-PLAN.md](../WhatsApp%20Unknown%202026-12-01%20at%206.29.52%20PM/IMPLEMENTATION-PLAN.md)
+**Requisitos:** todos los de [REQUIREMENTS.md](../REQUIREMENTS.md) · **Plan:** [IMPLEMENTATION-PLAN.md](../IMPLEMENTATION-PLAN.md)
 
 Este documento es diseño, no código. Se copia a `docs/design/` del repositorio `carsystem-mesa-aNN` el día del bootcamp.
 Marcas: **[H]** hecho verificado en las fuentes · **[S]** supuesto · **[D]** decisión pendiente del dueño.

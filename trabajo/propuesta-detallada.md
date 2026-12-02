@@ -465,4 +465,4 @@ Medir el saludo esconde el problema. Lo urgente es responder con certeza, no sum
 - **Tecnología y gerencia:** TEC-01, TEC-03, GER-01, GER-02, OPE-01.
 - **Bases de datos:** COT-01, CLI-01, INV-01, INT-01, MKT-01, MKT-02.
 
-Fuente completa: [carsystem/10-indice-de-evidencias.md](carsystem/10-indice-de-evidencias.md).
+Fuente completa: [fuentes/expediente-carsystem/10-indice-de-evidencias.md](../fuentes/expediente-carsystem/10-indice-de-evidencias.md).
