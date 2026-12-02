@@ -1,6 +1,6 @@
 -- Carga del expediente jul–sep 2026 en el esquema carsystem.
 -- Se corre con psql desde la raíz del repositorio, después de 01-esquema.sql:
---   psql "$SUPABASE_DB_URL" -f docs/supabase/02-carga.sql
+--   psql "$SUPABASE_DB_URL" -f trabajo/docs/supabase/02-carga.sql
 -- \copy salta la fila de encabezado (y con ella el BOM) y lee las celdas vacías como NULL.
 -- Todo va en una transacción: si algo falla, no queda nada a medias.
 

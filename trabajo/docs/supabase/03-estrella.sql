@@ -1,4 +1,4 @@
--- Modelo en estrella para Power BI sobre el esquema carsystem. Ver docs/modelo-estrella.md.
+-- Modelo en estrella para Power BI sobre el esquema carsystem. Ver trabajo/docs/modelo-estrella.md.
 -- Se ejecuta después de 01-esquema.sql y 02-carga.sql.
 -- Son vistas: no copian datos, unen histórico y MVP, y cambian en cuanto la API registra algo (hito H4).
 -- Sin datos personales (SEC-05, DD-11): ni nombres de clientes ni de empleados.

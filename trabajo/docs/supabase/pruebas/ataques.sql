@@ -1,4 +1,4 @@
--- Batería de ataques contra la base de datos Carsystem. Ver docs/seguridad/ataques-base-de-datos.md.
+-- Batería de ataques contra la base de datos Carsystem. Ver trabajo/docs/seguridad/ataques-base-de-datos.md.
 -- Se ejecuta completa en el SQL Editor de Supabase (como postgres) o con psql.
 -- NO CAMBIA NADA: cada ataque corre en una subtransacción que siempre se deshace,
 -- incluso cuando el ataque tiene éxito. Al final muestra una fila por ataque.
